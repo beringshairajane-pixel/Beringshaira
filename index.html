@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makeup Cosmetic  | Nationwide Beauty Trade & Ship</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f0c1b;
+            --card-glass: rgba(255, 255, 255, 0.07);
+            --text-main: #ffffff;
+            --text-sub: #d0c8e8;
+            --border-glow: rgba(255, 255, 255, 0.15);
+            /* Colorful Palette */
+            --pink-glow: #ff2a85;
+            --purple-glow: #8a2be2;
+            --peach-glow: #ff7e5f;
+            --cyan-glow: #00f2fe;
+            --gold-glow: #ffb703;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(255, 42, 133, 0.25), transparent 40%),
+                radial-gradient(circle at 90% 20%, rgba(0, 242, 254, 0.2), transparent 40%),
+                radial-gradient(circle at 50% 80%, rgba(138, 43, 226, 0.25), transparent 50%),
+                radial-gradient(circle at 80% 85%, rgba(255, 183, 3, 0.15), transparent 35%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            padding: 2rem;
+            text-align: center;
+            background: rgba(15, 12, 27, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-glow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            background: linear-gradient(45deg, var(--pink-glow), var(--peach-glow), var(--gold-glow), var(--cyan-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-size: 0.8rem;
+            letter-spacing: 0.3rem;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1rem;
+            text-transform: uppercase;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover, nav a.active {
+            border-color: var(--pink-glow);
+            background: linear-gradient(135deg, rgba(255, 42, 133, 0.2), rgba(138, 43, 226, 0.2));
+            box-shadow: 0 0 15px rgba(255, 42, 133, 0.3);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        /* CENTER HERO BANNER */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(15, 12, 27, 0.6), rgba(30, 15, 45, 0.8)),
+                        url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 4.5rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, rgba(255, 42, 133, 0.15), rgba(0, 242, 254, 0.15));
+            pointer-events: none;
+        }
+
+        .hero-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, var(--peach-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-banner p {
+            max-width: 650px;
+            margin: 0 auto 2rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--pink-glow), var(--purple-glow));
+            color: #fff;
+            border: none;
+            padding: 0.9rem 2.2rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            border-radius: 30px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 42, 133, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 42, 133, 0.6);
+            background: linear-gradient(45deg, var(--peach-glow), var(--pink-glow));
+        }
+
+        /* Page Content Animations */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Unique Feature Cards & Grids */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--cyan-glow);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.15);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Color Palette Swatches (Unique Feature) */
+        .palette-preview {
+            display: flex;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+
+        .swatch {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Trading & Shipping Form */
+        .form-container {
+            background: var(--card-glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border-glow);
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--peach-glow);
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.9rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-glow);
+            color: var(--text-main);
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--pink-glow);
+            box-shadow: 0 0 10px rgba(255, 42, 133, 0.3);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, var(--pink-glow), var(--cyan-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            border-top: 1px solid var(--border-glow);
+            background: rgba(15, 12, 27, 0.9);
+            color: var(--text-sub);
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 768px) {
+            .hero-banner h1 { font-size: 2rem; }
+            .hero-banner { padding: 2.5rem 1rem; }
+            .logo { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">MAKEUP COSMETIC </div>
+        <div class="tagline">All Colors • All Shades • Nationwide Trade & Ship</div>
+        <nav>
+            <ul>
+                <li><a onclick="showPage('home')" id="nav-home" class="active">Home Hub</a></li>
+                <li><a onclick="showPage('shades')" id="nav-shades">Color Spectrum</a></li>
+                <li><a onclick="showPage('trade')" id="nav-trade">Trade & Ship</a></li>
+                <li><a onclick="showPage('about')" id="nav-about">Aesthetic Ethos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- Center Hero Banner (Stays featured at the top) -->
+        <div class="hero-banner">
+            <h1>Express Every Shade of You</h1>
+            <p>The ultimate nationwide exchange network for pristine cosmetic collections, rare shade palettes, and aesthetic beauty products. Swap or ship your favorites anywhere in the country.</p>
+            <button class="btn" onclick="showPage('trade')">Start Trading Now</button>
+        </div>
+
+        <!-- PAGE 1: HOME -->
+        <div id="home" class="page-content active">
+            <h2 class="section-title">Unique Aesthetic Features</h2>
+            <div class="grid">
+                <div class="card">
+                    <span class="card-icon">🎨</span>
+                    <h3>All Color Matching</h3>
+                    <p>Whether you're looking for vibrant neon pigments, pastel highlighters, or deep nude tones, our nationwide index catalogs every aesthetic shade imaginable.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🚚</span>
+                    <h3>Insured Temperature Shipping</h3>
+                    <p>Cosmetics are fragile. We offer climate-controlled, protective shipping nationwide to ensure powders don't shatter and creams don't melt in transit.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🔄</span>
+                    <h3>Direct Cosmetic Trading</h3>
+                    <p>Have an unswatched palette that didn't fit your skin tone? Easily trade it for products from other beauty enthusiasts across the nation through our secure escrow.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: COLOR SPECTRUM (Catalog) -->
+        <div id="shades" class="page-content">
+            <h2 class="section-title">Featured Color Collections</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Electric Neon Palette</h3>
+                    <p>High-pigment loose eyeshadows with ultraviolet undertones for bold aesthetic looks.</p>
+                    <div class="palette-preview">
+                        <div class="swatch" style="background: #ff007f;"></div>
+                        <div class="swatch" style="background: #00f2fe;"></div>
+                        <div class="swatch" style="background: #7928ca;"></div>
+                        <div class="swatch" style="background: #ff0080;"></div>
+                    </div>
+                    <br>
+                    <span style="color: var(--cyan-glow); font-size: 0.85rem;">Available for Trade / Shipping</span>
+                </div>
+                <div class="card">
+                    <h3>Velvet Matte Lip Spectrum</h3>
+                    <p>Full range of 24 moisturizing matte lipsticks from deep rich plum to soft nude peach.</p>
+                    <div class="palette-preview">
+                        <div class="swatch" style="background: #800020;"></div>
+                        <div class="swatch" style="background: #c94c4c;"></div>
+                        <div class="swatch" style="background: #e3a857;"></div>
+                        <div class="swatch" style="background: #d9a5b3;"></div>
+                    </div>
+                    <br>
+                    <span style="color: var(--pink-glow); font-size: 0.85rem;">High Demand Item</span>
+                </div>
+                <div class="card">
+                    <h3>Iridescent Holographic Glow</h3>
+                    <p>Ultra-fine multi-chrome face highlighters that reflect different colors in every light.</p>
+                    <div class="palette-preview">
+                        <div class="swatch" style="background: #e0c3fc;"></div>
+                        <div class="swatch" style="background: #8ec5fc;"></div>
+                        <div class="swatch" style="background: #ffecd2;"></div>
+                        <div class="swatch" style="background: #fcb69f;"></div>
+                    </div>
+                    <br>
+                    <span style="color: var(--gold-glow); font-size: 0.85rem;">Ships Coast-to-Coast</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: TRADE & SHIP -->
+        <div id="trade" class="page-content">
+            <h2 class="section-title">Nationwide Trading & Shipping Portal</h2>
+            <div class="form-container">
+                <form onsubmit="event.preventDefault(); alert('Your cosmetic trade/ship request has been submitted to MAKEUP COSMETIC AESTHETIC!');">
+                    <div class="form-group">
+                        <label>Your Name / Beauty Handle</label>
+                        <input type="text" placeholder="e.g., GlamGlow_Artist" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Service Request</label>
+                        <select>
+                            <option>Trade Cosmetic Item</option>
+                            <option>Request Shipping Label</option>
+                            <option>List New Palette in Color Index</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Cosmetic Product & Color Details</label>
+                        <input type="text" placeholder="e.g., Pastel Dream Palette (Unopened / Swatched Once)" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Shipping / Trading Notes</label>
+                        <textarea rows="4" placeholder="Mention preferred shade swaps or special packaging requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Submit Request</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- PAGE 4: AESTHETIC ETHOS (About) -->
+        <div id="about" class="page-content">
+            <div class="card" style="max-width: 800px; margin: 0 auto; text-align: center; padding: 3rem 2rem;">
+                <h3 style="font-size: 2rem; margin-bottom: 1.5rem;">The Aesthetic Vision</h3>
+                <p style="margin-bottom: 1.5rem; line-height: 1.8;">
+                    At <strong>MAKEUP COSMETIC AESTHETIC</strong>, we believe beauty has no boundaries and cosmetics should never go to waste. Our platform was created to unite beauty enthusiasts across the country, allowing them to trade unopened or lightly authenticated makeup, explore every shade of the color spectrum, and ship items securely anywhere nationwide.
+                </p>
+                <p style="line-height: 1.8; color: var(--peach-glow);">
+                    ✨ Every color. Every style. Safely delivered to your doorstep.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; MAKEUP COSMETIC AESTHETIC. All Rights Reserved. Nationwide Shipping & Trade Network.</p>
+    </footer>
+
+    <!-- Page Switcher Script -->
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Remove active style from nav links
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            // Activate current page and link
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('nav-' + pageId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
